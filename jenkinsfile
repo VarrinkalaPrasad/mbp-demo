@@ -1,0 +1,35 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                echo "Checking out source code"
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                echo "Building application"
+                sh 'cat app.txt'
+            }
+        }
+
+        stage('Branch Info') {
+            steps {
+                echo "Running on branch: ${env.BRANCH_NAME}"
+            }
+        }
+    }
+
+    post {
+        success {
+            echo "Pipeline SUCCESS"
+        }
+        failure {
+            echo "Pipeline FAILED"
+        }
+    }
+} 
